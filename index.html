@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WH-Questions · Clase de Detectives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFBF2;
+    --paper:#FFFFFF;
+    --ink:#2D3142;
+    --yellow:#FFC93C;
+    --coral:#FF6B6B;
+    --teal:#38B6A6;
+    --teal-dark:#2A8F82;
+    --purple:#7C6CF0;
+    --purple-dark:#5C4CD8;
+    --pink:#FF8FA3;
+    --line:#EAE3D2;
+    --shadow: 0 6px 0 rgba(45,49,66,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,201,60,0.18) 0, transparent 40%),
+      radial-gradient(circle at 92% 18%, rgba(124,108,240,0.15) 0, transparent 42%),
+      radial-gradient(circle at 15% 90%, rgba(56,182,166,0.14) 0, transparent 40%),
+      var(--cream);
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    padding-bottom:60px;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2', sans-serif;}
+  .container{max-width:960px;margin:0 auto;padding:0 18px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:36px 18px 18px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--yellow);
+    font-family:'Baloo 2';font-weight:700;font-size:0.85rem;
+    padding:7px 16px;border-radius:999px;letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .hero-mascot{font-size:4.2rem;line-height:1;margin:14px 0 6px;display:inline-block;
+    animation:float 3.2s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
+  .hero h1{
+    font-size:clamp(2rem, 6vw, 3.1rem);
+    margin:6px 0 8px;
+    color:var(--ink);
+    text-shadow: 3px 3px 0 var(--yellow);
+  }
+  .hero p.lead{
+    max-width:560px;margin:0 auto;font-size:1.05rem;font-weight:700;color:#4B4F63;
+  }
+
+  /* ---------- BADGE TRACKER ---------- */
+  .badges-bar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,251,242,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px dashed var(--line);
+    padding:10px 8px;
+    display:flex; justify-content:center;
+  }
+  .badges-track{
+    display:flex; gap:6px; overflow-x:auto; max-width:100%;
+    padding:2px 4px;
+  }
+  .badge{
+    flex:0 0 auto;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    width:66px;
+    opacity:0.42; transform:scale(0.92);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .badge.unlocked{opacity:1; transform:scale(1);}
+  .badge-icon{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--paper); border:2.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+    transition:box-shadow .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .badge.unlocked .badge-icon{
+    border-color:var(--teal-dark); background:linear-gradient(145deg,#fff,#EAFBF7);
+    box-shadow:0 0 0 4px rgba(56,182,166,0.18);
+  }
+  .badge-label{font-size:0.6rem;font-weight:800;text-align:center;color:#6b6f83;line-height:1.1;}
+  .badge.unlocked .badge-label{color:var(--teal-dark);}
+
+  /* ---------- SECTIONS ---------- */
+  section.card{
+    background:var(--paper);
+    border:3px solid var(--ink);
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    margin:34px 0;
+    padding:26px 22px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  section.card::before{
+    content:"";
+    position:absolute; top:-40px; right:-40px;
+    width:130px;height:130px;border-radius:50%;
+    background:var(--accent, var(--teal));
+    opacity:0.12;
+  }
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .sec-num{
+    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    background:var(--accent, var(--teal)); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:800;font-size:1.2rem;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15);
+  }
+  .sec-head h2{margin:0;font-size:1.55rem;}
+  .sec-instructions{
+    background:#FFF6E0; border:2px dashed var(--yellow);
+    border-radius:14px; padding:10px 16px; margin:14px 0 22px;
+    font-weight:700; color:#6b5300; font-size:0.95rem;
+  }
+
+  /* ---------- BUTTONS (general) ---------- */
+  .btn{
+    font-family:'Baloo 2'; font-weight:700; font-size:0.95rem;
+    border:3px solid var(--ink); border-radius:14px;
+    background:var(--yellow); color:var(--ink);
+    padding:10px 20px; cursor:pointer;
+    box-shadow:0 4px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--ink);}
+  .btn.secondary{background:#fff;}
+  .btn.teal{background:var(--teal); color:#fff;}
+  .btn.purple{background:var(--purple); color:#fff;}
+  .btn:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+  .speaker-btn{
+    border:none; background:var(--ink); color:#fff;
+    width:34px;height:34px;border-radius:50%; cursor:pointer;
+    font-size:1rem; display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 0 rgba(0,0,0,0.25); flex:0 0 auto;
+    transition:transform .12s ease;
+  }
+  .speaker-btn:hover{transform:scale(1.08);}
+  .speaker-btn:active{transform:scale(0.95);}
+
+  /* ---------- INTRO / WH GRID ---------- */
+  .wh-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:6px;}
+  .wh-card{
+    border:2.5px solid var(--ink); border-radius:16px; padding:14px 14px 12px;
+    background:linear-gradient(160deg,#fff,#FBF8EE);
+  }
+  .wh-card .wh-top{display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .wh-card .wh-word{font-family:'Baloo 2'; font-weight:800; font-size:1.25rem; color:var(--purple-dark);}
+  .wh-card .wh-emoji{font-size:1.4rem;}
+  .wh-card .wh-meaning{font-size:0.88rem; color:#4B4F63; font-weight:700; margin:4px 0 8px;}
+  .wh-card .wh-example{
+    font-size:0.9rem; background:#F1FBF9; border-left:4px solid var(--teal-dark);
+    padding:6px 10px; border-radius:8px; font-style:italic; color:#20514c; font-weight:700;
+  }
+
+  /* ---------- MATCH GAME ---------- */
+  .match-columns{display:flex; gap:16px; flex-wrap:wrap;}
+  .match-col{flex:1 1 260px; display:flex; flex-direction:column; gap:10px;}
+  .match-col-title{font-family:'Baloo 2'; font-weight:700; color:#6b6f83; font-size:0.85rem; text-transform:uppercase;}
+  button.match-btn{
+    text-align:left; font-family:'Nunito'; font-weight:700; font-size:0.92rem;
+    border:2.5px solid var(--ink); border-radius:12px; background:#fff;
+    padding:10px 12px; cursor:pointer; transition:.15s ease;
+  }
+  button.match-left{color:var(--purple-dark); font-family:'Baloo 2'; font-size:1.05rem;}
+  button.match-btn.sel{background:var(--yellow); transform:scale(1.02);}
+  button.match-btn.matched{background:#DFF6EE; border-color:var(--teal-dark); color:var(--teal-dark); cursor:default;}
+  button.match-btn.wrong{background:#FFE1E1; border-color:var(--coral); animation:shake .35s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .match-progress{margin-top:14px; font-weight:800; color:var(--teal-dark);}
+
+  /* ---------- FILL / COMPLETE ---------- */
+  .fill-list{display:flex; flex-direction:column; gap:12px;}
+  .fill-item{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:#FBF8EE; border:2px solid var(--line); border-radius:14px; padding:10px 14px;
+  }
+  .fill-item .fill-text{font-weight:700; flex:1 1 220px; min-width:180px;}
+  .fill-input{
+    width:110px; font-family:'Baloo 2'; font-weight:700; font-size:1rem;
+    border:2.5px solid var(--ink); border-radius:10px; padding:6px 10px;
+    text-align:center; background:#fff;
+  }
+  .fill-input.ok{border-color:var(--teal-dark); background:#EAFBF7;}
+  .fill-input.bad{border-color:var(--coral); background:#FFEDED;}
+  .fill-icon{font-size:1.3rem; width:24px; text-align:center;}
+  .fill-emoji{font-size:1.5rem;}
+
+  /* ---------- UNSCRAMBLE ---------- */
+  .uns-item{background:#FBF8EE; border:2px solid var(--line); border-radius:16px; padding:14px; margin-bottom:16px;}
+  .uns-num{font-family:'Baloo 2'; font-weight:800; color:var(--purple-dark); margin-bottom:8px;}
+  .answer-strip{
+    min-height:46px; border:2.5px dashed var(--purple); border-radius:12px;
+    display:flex; gap:6px; padding:8px; margin-bottom:10px; flex-wrap:wrap; background:#fff;
+  }
+  .answer-strip.ok{border-color:var(--teal-dark); background:#EAFBF7;}
+  .answer-strip.bad{border-color:var(--coral); background:#FFEDED;}
+  .word-pool{display:flex; gap:6px; flex-wrap:wrap;}
+  .word-chip{
+    font-family:'Baloo 2'; font-weight:700; font-size:0.95rem;
+    border:2.5px solid var(--ink); border-radius:10px; padding:6px 12px; cursor:pointer;
+    background:var(--yellow); box-shadow:0 3px 0 var(--ink);
+  }
+  .word-chip.in-answer{background:#fff; border-color:var(--purple);}
+  .uns-actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+
+  /* ---------- CHOOSE ---------- */
+  .choose-item{
+    background:#FBF8EE; border:2px solid var(--line); border-radius:16px;
+    padding:14px; margin-bottom:14px;
+  }
+  .choose-q{font-weight:800; font-family:'Baloo 2'; margin-bottom:4px;}
+  .choose-emoji{font-size:1.6rem; float:right;}
+  .choose-options{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;}
+  .choose-btn{
+    font-family:'Baloo 2'; font-weight:700; border:2.5px solid var(--ink); border-radius:12px;
+    padding:8px 16px; cursor:pointer; background:#fff;
+  }
+  .choose-btn.correct{background:#DFF6EE; border-color:var(--teal-dark); color:var(--teal-dark);}
+  .choose-btn.incorrect{background:#FFE1E1; border-color:var(--coral); animation:shake .35s;}
+
+  /* ---------- WORD SEARCH ---------- */
+  .ws-wrap{display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; justify-content:center;}
+  .ws-grid{
+    display:grid; grid-template-columns:repeat(12, minmax(26px,34px));
+    gap:3px; user-select:none; touch-action:manipulation;
+  }
+  .ws-cell{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2'; font-weight:700; font-size:0.95rem;
+    background:#fff; border:2px solid var(--line); border-radius:8px; cursor:pointer;
+    transition:background .1s ease;
+  }
+  .ws-cell.selecting{background:var(--yellow); border-color:var(--ink);}
+  .ws-cell.found{background:#DFF6EE; border-color:var(--teal-dark); color:var(--teal-dark);}
+  .ws-cell.invalid{animation:shake .25s;}
+  .ws-side{min-width:180px; flex:0 0 auto;}
+  .ws-words{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;}
+  .ws-words li{
+    display:flex; align-items:center; gap:8px; font-family:'Baloo 2'; font-weight:700;
+    background:#fff; border:2px solid var(--line); border-radius:10px; padding:6px 10px;
+  }
+  .ws-words li.found{background:#DFF6EE; border-color:var(--teal-dark); text-decoration:line-through; color:var(--teal-dark);}
+  .ws-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+  .ws-msg{font-weight:800; color:var(--teal-dark); margin-top:10px; min-height:22px;}
+
+  /* ---------- MEMORY GAME ---------- */
+  .memory-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; max-width:640px; margin:0 auto;
+  }
+  @media (max-width:560px){.memory-grid{grid-template-columns:repeat(3,1fr);}}
+  .memory-card{
+    aspect-ratio:3/4; perspective:800px; cursor:pointer;
+  }
+  .memory-inner{
+    position:relative; width:100%; height:100%; transition:transform .5s;
+    transform-style:preserve-3d;
+  }
+  .memory-card.flipped .memory-inner, .memory-card.matched .memory-inner{transform:rotateY(180deg);}
+  .memory-face{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:14px; border:2.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:6px;
+  }
+  .memory-front{
+    background:repeating-linear-gradient(45deg, var(--purple), var(--purple) 8px, var(--purple-dark) 8px, var(--purple-dark) 16px);
+    font-size:1.6rem; color:#fff;
+  }
+  .memory-back{
+    background:#fff; transform:rotateY(180deg); flex-direction:column; gap:4px;
+    font-family:'Baloo 2'; font-weight:800; font-size:0.85rem; color:var(--ink);
+  }
+  .memory-card.matched .memory-back{background:#DFF6EE; border-color:var(--teal-dark); color:var(--teal-dark);}
+  .memory-back .mb-word{font-size:1.05rem;}
+  .memory-status{margin-top:14px; font-weight:800; color:var(--teal-dark); min-height:24px;}
+
+  /* ---------- PERSONAL ---------- */
+  .personal-item{margin-bottom:16px;}
+  .personal-item label{display:block; font-weight:800; font-family:'Baloo 2'; margin-bottom:6px;}
+  .personal-input{
+    width:100%; max-width:420px; border:2.5px solid var(--ink); border-radius:12px;
+    padding:9px 14px; font-family:'Nunito'; font-weight:700; font-size:1rem; background:#FBF8EE;
+  }
+  .personal-input:focus{outline:none; border-color:var(--purple); background:#fff;}
+  .personal-ok{color:var(--teal-dark); font-weight:800; font-size:0.85rem; margin-left:6px; opacity:0; transition:opacity .3s;}
+  .personal-ok.show{opacity:1;}
+
+  footer{text-align:center; margin-top:40px; font-weight:800; color:#8b8f9f;}
+  footer .star{font-size:1.6rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="badges-bar">
+  <div class="badges-track" id="badgesTrack"></div>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <span class="eyebrow">🕵️ Escuela de Detectives del Inglés</span>
+    <div class="hero-mascot">🕵️‍♀️</div>
+    <h1>WH-Questions</h1>
+    <p class="lead">¡Hola, detective! Hoy vamos a investigar las palabras mágicas que usamos para pedir información en inglés. Vas a jugar, escuchar, escribir y divertirte mucho. ¡Vamos a resolver el misterio!</p>
+  </div>
+
+  <!-- ================= 1. INTRO ================= -->
+  <section class="card" id="sec-intro" style="--accent:var(--teal-dark)">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>🔍 ¿Qué son las WH-Questions?</h2>
+    </div>
+    <div class="sec-instructions">
+      Usamos las <strong>WH-questions</strong> para <strong>pedir información</strong>. Empiezan con una palabra especial (What, Who, Where...) y <strong>no</strong> se responden con "sí" o "no". Toca el botón 🔊 para escuchar cómo se pronuncia cada palabra y su ejemplo en inglés americano.
+    </div>
+    <div class="wh-grid" id="introGrid"></div>
+  </section>
+
+  <!-- ================= 2. MATCH ================= -->
+  <section class="card" id="sec-match" style="--accent:var(--purple)">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>🔗 Conecta las pistas</h2>
+    </div>
+    <div class="sec-instructions">
+      Toca una palabra WH a la izquierda y luego su significado correcto a la derecha. Si aciertas, ¡se pondrán verdes! Si fallas, no pasa nada, inténtalo otra vez.
+    </div>
+    <div class="match-columns">
+      <div class="match-col">
+        <div class="match-col-title">Palabra WH</div>
+        <div id="matchLeft"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-col-title">Significado</div>
+        <div id="matchRight"></div>
+      </div>
+    </div>
+    <div class="match-progress" id="matchProgress">Aciertos: 0 / 8</div>
+  </section>
+
+  <!-- ================= 3. WRITE ================= -->
+  <section class="card" id="sec-write" style="--accent:var(--coral)">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>✏️ Escribe la palabra correcta</h2>
+    </div>
+    <div class="sec-instructions">
+      Mira el dibujo y escribe la palabra WH que completa la pregunta. ¡Solo una palabra! Cuando termines, toca "Revisar mis respuestas".
+    </div>
+    <div class="fill-list" id="writeList"></div>
+    <div class="uns-actions">
+      <button class="btn teal" id="checkWrite">Revisar mis respuestas</button>
+    </div>
+  </section>
+
+  <!-- ================= 4. COMPLETE ================= -->
+  <section class="card" id="sec-complete" style="--accent:var(--yellow)">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>🧩 Completa la pregunta</h2>
+    </div>
+    <div class="sec-instructions">
+      Igual que antes: completa cada pregunta con la palabra WH correcta.
+    </div>
+    <div class="fill-list" id="completeList"></div>
+    <div class="uns-actions">
+      <button class="btn teal" id="checkComplete">Revisar mis respuestas</button>
+    </div>
+  </section>
+
+  <!-- ================= 5. UNSCRAMBLE ================= -->
+  <section class="card" id="sec-unscramble" style="--accent:var(--purple)">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <h2>🔤 Ordena las palabras</h2>
+    </div>
+    <div class="sec-instructions">
+      Toca las palabras en el orden correcto para formar la pregunta. Si te equivocas, toca "Reiniciar" e inténtalo de nuevo.
+    </div>
+    <div id="unscrambleList"></div>
+  </section>
+
+  <!-- ================= 6. CHOOSE ================= -->
+  <section class="card" id="sec-choose" style="--accent:var(--teal-dark)">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <h2>✅ Elige la opción correcta</h2>
+    </div>
+    <div class="sec-instructions">
+      Toca la opción A o B que completa mejor la pregunta.
+    </div>
+    <div id="chooseList"></div>
+  </section>
+
+  <!-- ================= 7. WORD SEARCH ================= -->
+  <section class="card" id="sec-search" style="--accent:var(--coral)">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <h2>🔎 Sopa de letras detective</h2>
+    </div>
+    <div class="sec-instructions">
+      Busca las 8 palabras WH escondidas en la sopa de letras. Toca la primera letra y luego la última letra de la palabra (en línea recta). Después toca "Verificar palabra".
+    </div>
+    <div class="ws-wrap">
+      <div>
+        <div class="ws-grid" id="wsGrid"></div>
+        <div class="ws-actions">
+          <button class="btn secondary" id="wsClear">Borrar selección</button>
+          <button class="btn purple" id="wsCheck">Verificar palabra</button>
+        </div>
+        <div class="ws-msg" id="wsMsg"></div>
+      </div>
+      <div class="ws-side">
+        <div class="match-col-title" style="margin-bottom:8px;">Palabras a encontrar</div>
+        <ul class="ws-words" id="wsWordList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. MEMORY ================= -->
+  <section class="card" id="sec-memory" style="--accent:var(--purple)">
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <h2>🧠 Memorama detective</h2>
+    </div>
+    <div class="sec-instructions">
+      Voltea dos cartas: una palabra en inglés y su significado en español. Si combinan, ¡se quedan destapadas! Toca la carta cuando esté volteada para escuchar la pronunciación.
+    </div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="memory-status" id="memoryStatus">Parejas encontradas: 0 / 8</div>
+  </section>
+
+  <!-- ================= 9. PERSONAL ================= -->
+  <section class="card" id="sec-personal" style="--accent:var(--yellow)">
+    <div class="sec-head">
+      <div class="sec-num">9</div>
+      <h2>🌟 Cuéntame sobre ti</h2>
+    </div>
+    <div class="sec-instructions">
+      Responde estas preguntas sobre ti. No te preocupes por escribir perfecto, ¡solo inténtalo!
+    </div>
+    <div id="personalList"></div>
+  </section>
+
+  <footer>
+    <div class="star">⭐⭐⭐</div>
+    ¡Excelente trabajo, detective! Ya conoces las WH-Questions.
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   DATOS BASE
+============================================================ */
+const WH = [
+  {w:"What",  m:"Para preguntar sobre una cosa o una acción.", ex:"What is your favorite movie?", emoji:"🎬", short:"Cosa o acción"},
+  {w:"Who",   m:"Para preguntar sobre una persona.",            ex:"Who is your best friend?",      emoji:"🧑", short:"Persona"},
+  {w:"Where", m:"Para preguntar sobre un lugar.",                ex:"Where do you live?",            emoji:"📍", short:"Lugar"},
+  {w:"When",  m:"Para preguntar sobre el tiempo.",                ex:"When is your birthday?",        emoji:"🎂", short:"Tiempo"},
+  {w:"Why",   m:"Para preguntar sobre una razón.",                ex:"Why do you study English?",     emoji:"🤔", short:"Razón"},
+  {w:"Which", m:"Para preguntar sobre una opción.",               ex:"Which color do you like?",      emoji:"🎨", short:"Opción"},
+  {w:"Whose", m:"Para preguntar sobre la posesión.",              ex:"Whose book is this?",           emoji:"📚", short:"Posesión"},
+  {w:"How",   m:"Para preguntar sobre el modo o la manera.",      ex:"How do you go to school?",      emoji:"🚌", short:"Modo o manera"}
+];
+
+const BADGES = [
+  {id:"sec-intro",      icon:"🔍", label:"Explora"},
+  {id:"sec-match",      icon:"🔗", label:"Conecta"},
+  {id:"sec-write",      icon:"✏️", label:"Escribe"},
+  {id:"sec-complete",   icon:"🧩", label:"Completa"},
+  {id:"sec-unscramble", icon:"🔤", label:"Ordena"},
+  {id:"sec-choose",     icon:"✅", label:"Elige"},
+  {id:"sec-search",     icon:"🔎", label:"Busca"},
+  {id:"sec-memory",     icon:"🧠", label:"Memoriza"},
+  {id:"sec-personal",   icon:"🌟", label:"Cuéntame"}
+];
+
+/* ============================================================
+   AUDIO (pronunciación en inglés americano)
+============================================================ */
+let cachedVoice = null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if(!voices || !voices.length) return null;
+  return voices.find(v=>v.lang==='en-US') || voices.find(v=>v.lang && v.lang.startsWith('en')) || voices[0];
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = ()=>{ cachedVoice = pickVoice(); };
+  cachedVoice = pickVoice();
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  u.pitch = 1.05;
+  if(cachedVoice) u.voice = cachedVoice;
+  window.speechSynthesis.speak(u);
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* ============================================================
+   BADGE TRACKER
+============================================================ */
+const badgesTrack = document.getElementById('badgesTrack');
+BADGES.forEach(b=>{
+  const div = document.createElement('div');
+  div.className = 'badge';
+  div.dataset.target = b.id;
+  div.innerHTML = '<div class="badge-icon">'+b.icon+'</div><div class="badge-label">'+b.label+'</div>';
+  badgesTrack.appendChild(div);
+});
+const badgeEls = {};
+document.querySelectorAll('.badge').forEach(b=>{ badgeEls[b.dataset.target] = b; });
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting && badgeEls[en.target.id]){
+      badgeEls[en.target.id].classList.add('unlocked');
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('section.card').forEach(s=>observer.observe(s));
+
+/* ============================================================
+   1. INTRO GRID
+============================================================ */
+const introGrid = document.getElementById('introGrid');
+WH.forEach(item=>{
+  const card = document.createElement('div');
+  card.className = 'wh-card';
+  card.innerHTML =
+    '<div class="wh-top"><span class="wh-emoji">'+item.emoji+'</span><span class="wh-word">'+item.w+'</span>'+
+    '<button class="speaker-btn" type="button" aria-label="Escuchar">🔊</button></div>'+
+    '<div class="wh-meaning">'+item.m+'</div>'+
+    '<div class="wh-example">"'+item.ex+'"</div>';
+  card.querySelector('.speaker-btn').addEventListener('click', ()=> speak(item.w + '. ' + item.ex));
+  introGrid.appendChild(card);
+});
+
+/* ============================================================
+   2. MATCH GAME
+============================================================ */
+const leftItems = shuffle(WH.map((x,i)=>({id:i,label:x.w})));
+const rightItems = shuffle(WH.map((x,i)=>({id:i,label:x.m+' "'+x.ex+'"'})));
+const matchLeft = document.getElementById('matchLeft');
+const matchRight = document.getElementById('matchRight');
+leftItems.forEach(it=>{
+  const b = document.createElement('button');
+  b.className = 'match-btn match-left';
+  b.dataset.id = it.id; b.dataset.side='left';
+  b.textContent = it.label;
+  matchLeft.appendChild(b);
+});
+rightItems.forEach(it=>{
+  const b = document.createElement('button');
+  b.className = 'match-btn match-right';
+  b.dataset.id = it.id; b.dataset.side='right';
+  b.textContent = it.label;
+  matchRight.appendChild(b);
+});
+let mLeftSel=null, mRightSel=null;
+let mMatched = new Set();
+function matchClick(e){
+  const btn = e.target.closest('.match-btn');
+  if(!btn || btn.classList.contains('matched')) return;
+  const side = btn.dataset.side;
+  const id = Number(btn.dataset.id);
+  if(side==='left'){
+    if(mLeftSel===id){ mLeftSel=null; btn.classList.remove('sel'); return; }
+    matchLeft.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+    mLeftSel=id; btn.classList.add('sel');
+  } else {
+    if(mRightSel===id){ mRightSel=null; btn.classList.remove('sel'); return; }
+    matchRight.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+    mRightSel=id; btn.classList.add('sel');
+  }
+  if(mLeftSel!==null && mRightSel!==null){
+    const lBtn = matchLeft.querySelector('.sel');
+    const rBtn = matchRight.querySelector('.sel');
+    if(mLeftSel===mRightSel){
+      lBtn.classList.remove('sel'); rBtn.classList.remove('sel');
+      lBtn.classList.add('matched'); rBtn.classList.add('matched');
+      mMatched.add(mLeftSel);
+      document.getElementById('matchProgress').textContent = 'Aciertos: '+mMatched.size+' / 8';
+      mLeftSel=null; mRightSel=null;
+      if(mMatched.size===8){
+        document.getElementById('matchProgress').textContent = '¡Misión cumplida, detective! 8 / 8 🎉';
+      }
+    } else {
+      lBtn.classList.add('wrong'); rBtn.classList.add('wrong');
+      setTimeout(()=>{
+        lBtn.classList.remove('sel','wrong');
+        rBtn.classList.remove('sel','wrong');
+        mLeftSel=null; mRightSel=null;
+      },700);
+    }
+  }
+}
+matchLeft.addEventListener('click', matchClick);
+matchRight.addEventListener('click', matchClick);
+
+/* ============================================================
+   3 & 4. FILL / COMPLETE EXERCISES
+============================================================ */
+const writeData = [
+  {text:'___ is your favorite sport?', emoji:'⚽', answer:'What'},
+  {text:'___ is your English teacher?', emoji:'👩‍🏫', answer:'Who'},
+  {text:'___ do you live?', emoji:'🏠', answer:'Where'},
+  {text:'___ is your birthday?', emoji:'🎂', answer:'When'},
+  {text:'___ do you like pizza?', emoji:'🍕', answer:'Why'},
+  {text:'___ book is this?', emoji:'📖', answer:'Whose'},
+  {text:'___ do you go to school?', emoji:'🚌', answer:'How'},
+  {text:'___ do you usually get up?', emoji:'⏰', answer:'When'}
+];
+const completeData = [
+  {text:'___ do you like to do in your free time?', emoji:'🎮', answer:'What'},
+  {text:'___ are you so happy today?', emoji:'😊', answer:'Why'},
+  {text:'___ is your favorite singer?', emoji:'🎤', answer:'Who'},
+  {text:'___ do you usually spend your weekends?', emoji:'📅', answer:'How'},
+  {text:'___ are those keys?', emoji:'🔑', answer:'Whose'},
+  {text:'___ is the best movie you have seen?', emoji:'🎬', answer:'What'},
+  {text:'___ did you learn English?', emoji:'📖', answer:'How'},
+  {text:'___ color do you want?', emoji:'🎨', answer:'Which'},
+  {text:'___ do you feel when you win?', emoji:'🏆', answer:'How'},
+  {text:'___ do you visit your grandparents?', emoji:'👵', answer:'When'}
+];
+function buildFillList(container, data){
+  data.forEach((item,idx)=>{
+    const row = document.createElement('div');
+    row.className = 'fill-item';
+    row.innerHTML =
+      '<span class="fill-emoji">'+item.emoji+'</span>'+
+      '<span class="fill-text">'+item.text+'</span>'+
+      '<input type="text" class="fill-input" maxlength="8" autocomplete="off" data-answer="'+item.answer+'">'+
+      '<span class="fill-icon"></span>';
+    container.appendChild(row);
+  });
+}
+buildFillList(document.getElementById('writeList'), writeData);
+buildFillList(document.getElementById('completeList'), completeData);
+
+function checkFillSection(container){
+  container.querySelectorAll('.fill-item').forEach(row=>{
+    const input = row.querySelector('.fill-input');
+    const icon = row.querySelector('.fill-icon');
+    const val = input.value.trim().toLowerCase();
+    input.classList.remove('ok','bad');
+    if(!val){ icon.textContent=''; return; }
+    if(val === input.dataset.answer.toLowerCase()){
+      input.classList.add('ok'); icon.textContent='✅';
+    } else {
+      input.classList.add('bad'); icon.textContent='❌';
+    }
+  });
+}
+document.getElementById('checkWrite').addEventListener('click', ()=> checkFillSection(document.getElementById('writeList')));
+document.getElementById('checkComplete').addEventListener('click', ()=> checkFillSection(document.getElementById('completeList')));
+
+/* ============================================================
+   5. UNSCRAMBLE
+============================================================ */
+const unscrambleData = [
+  {tokens:['your','What','is','hobby','?'], correct:['What','is','your','hobby','?']},
+  {tokens:['you','Where','do','live','?'], correct:['Where','do','you','live','?']},
+  {tokens:['birthday','When','is','your','?'], correct:['When','is','your','birthday','?']},
+  {tokens:['study','Why','English','do','you','?'], correct:['Why','do','you','study','English','?']},
+  {tokens:['brother','Whose','this','is','?'], correct:['Whose','brother','is','this','?']}
+];
+const unscrambleList = document.getElementById('unscrambleList');
+unscrambleData.forEach((q,qi)=>{
+  const wrap = document.createElement('div');
+  wrap.className = 'uns-item';
+  wrap.dataset.qi = qi;
+  wrap.innerHTML =
+    '<div class="uns-num">Pregunta '+(qi+1)+'</div>'+
+    '<div class="answer-strip" id="uns-strip-'+qi+'"></div>'+
+    '<div class="word-pool" id="uns-pool-'+qi+'"></div>'+
+    '<div class="uns-actions">'+
+      '<button class="btn secondary" data-action="reset" data-qi="'+qi+'">Reiniciar</button>'+
+      '<button class="btn purple" data-action="check" data-qi="'+qi+'">Revisar</button>'+
+    '</div>';
+  unscrambleList.appendChild(wrap);
+  renderUnscramble(qi);
+});
+function renderUnscramble(qi){
+  const q = unscrambleData[qi];
+  const pool = document.getElementById('uns-pool-'+qi);
+  const strip = document.getElementById('uns-strip-'+qi);
+  pool.innerHTML = '';
+  strip.innerHTML = '';
+  strip.classList.remove('ok','bad');
+  const shuffled = shuffle(q.tokens);
+  shuffled.forEach(tok=>{
+    const chip = document.createElement('button');
+    chip.className = 'word-chip';
+    chip.textContent = tok;
+    chip.addEventListener('click', ()=>{
+      strip.appendChild(chip);
+      chip.classList.add('in-answer');
+      strip.classList.remove('ok','bad');
+    });
+    pool.appendChild(chip);
+  });
+  strip.addEventListener('click', function stripHandler(e){
+    const chip = e.target.closest('.word-chip');
+    if(!chip) return;
+    pool.appendChild(chip);
+    chip.classList.remove('in-answer');
+    strip.classList.remove('ok','bad');
+  });
+}
+unscrambleList.addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-action]');
+  if(!btn) return;
+  const qi = Number(btn.dataset.qi);
+  if(btn.dataset.action === 'reset'){
+    renderUnscramble(qi);
+  } else if(btn.dataset.action === 'check'){
+    const strip = document.getElementById('uns-strip-'+qi);
+    const current = Array.from(strip.querySelectorAll('.word-chip')).map(c=>c.textContent);
+    const correct = unscrambleData[qi].correct;
+    const isOk = current.length === correct.length && current.every((t,i)=>t===correct[i]);
+    strip.classList.remove('ok','bad');
+    strip.classList.add(isOk ? 'ok' : 'bad');
+  }
+});
+
+/* ============================================================
+   6. CHOOSE
+============================================================ */
+const chooseData = [
+  {text:"___ is your pet's name?", emoji:'🐶', options:['Who','Whose'], correctIndex:1},
+  {text:'___ do you usually have lunch?', emoji:'🍱', options:['When','Where'], correctIndex:0},
+  {text:'___ book do you prefer?', emoji:'📚', options:['Which','How'], correctIndex:0},
+  {text:'___ did you cry yesterday?', emoji:'😢', options:['Why','Who'], correctIndex:0},
+  {text:'___ is this backpack?', emoji:'🎒', options:['Who','Whose'], correctIndex:1}
+];
+const chooseList = document.getElementById('chooseList');
+chooseData.forEach((q,qi)=>{
+  const wrap = document.createElement('div');
+  wrap.className = 'choose-item';
+  wrap.innerHTML =
+    '<span class="choose-emoji">'+q.emoji+'</span>'+
+    '<div class="choose-q">'+(qi+1)+'. '+q.text+'</div>'+
+    '<div class="choose-options">'+
+      q.options.map((opt,oi)=>'<button class="choose-btn" data-qi="'+qi+'" data-oi="'+oi+'">'+String.fromCharCode(65+oi)+') '+opt+'</button>').join('')+
+    '</div>';
+  chooseList.appendChild(wrap);
+});
+chooseList.addEventListener('click', e=>{
+  const btn = e.target.closest('.choose-btn');
+  if(!btn) return;
+  const qi = Number(btn.dataset.qi);
+  const oi = Number(btn.dataset.oi);
+  const item = chooseData[qi];
+  const group = btn.closest('.choose-options');
+  group.querySelectorAll('.choose-btn').forEach(b=>b.classList.remove('correct','incorrect'));
+  if(oi === item.correctIndex){
+    btn.classList.add('correct');
+    group.querySelectorAll('.choose-btn').forEach(b=>b.disabled=true);
+  } else {
+    btn.classList.add('incorrect');
+    setTimeout(()=>btn.classList.remove('incorrect'), 700);
+  }
+});
+
+/* ============================================================
+   7. WORD SEARCH
+============================================================ */
+const wsRows = [
+  "WHATSWKLWENT",
+  "ESDKJHVBHROS",
+  "WHEREOTAELWD",
+  "KMPDTBNENAHS",
+  "WTERANDMPSOK",
+  "AHTERNSDKPSM",
+  "BDYTWHICHAEN",
+  "STANDERPKMBL",
+  "ERTASDKNMPLB",
+  "HOWTASERNDKM"
+];
+const wsWords = [
+  {word:'WHAT',  path:[[0,0],[0,1],[0,2],[0,3]]},
+  {word:'WHO',   path:[[0,5],[1,5],[2,5]]},
+  {word:'WHERE', path:[[2,0],[2,1],[2,2],[2,3],[2,4]]},
+  {word:'WHEN',  path:[[0,8],[1,8],[2,8],[3,8]]},
+  {word:'WHY',   path:[[4,0],[5,1],[6,2]]},
+  {word:'WHICH', path:[[6,4],[6,5],[6,6],[6,7],[6,8]]},
+  {word:'WHOSE', path:[[2,10],[3,10],[4,10],[5,10],[6,10]]},
+  {word:'HOW',   path:[[9,0],[9,1],[9,2]]}
+];
+const wsGrid = document.getElementById('wsGrid');
+const wsFound = new Set();
+wsRows.forEach((rowStr,r)=>{
+  for(let c=0;c<rowStr.length;c++){
+    const cell = document.createElement('div');
+    cell.className = 'ws-cell';
+    cell.textContent = rowStr[c];
+    cell.dataset.r = r; cell.dataset.c = c;
+    wsGrid.appendChild(cell);
+  }
+});
+const wsWordListEl = document.getElementById('wsWordList');
+wsWords.forEach(w=>{
+  const li = document.createElement('li');
+  li.dataset.word = w.word;
+  li.innerHTML = '<span>🔎</span><span>'+w.word+'</span>';
+  wsWordListEl.appendChild(li);
+});
+
+let wsSelStart = null;
+let wsSelDir = null;
+let wsSelCells = [];
+
+function wsCellEl(r,c){
+  return wsGrid.querySelector('.ws-cell[data-r="'+r+'"][data-c="'+c+'"]');
+}
+function wsClearSelection(){
+  wsSelCells.forEach(cell=>{
+    const el = wsCellEl(cell.r,cell.c);
+    if(el) el.classList.remove('selecting');
+  });
+  wsSelStart = null; wsSelDir = null; wsSelCells = [];
+}
+function wsFlashInvalid(el){
+  el.classList.add('invalid');
+  setTimeout(()=>el.classList.remove('invalid'),250);
+}
+wsGrid.addEventListener('click', e=>{
+  const cell = e.target.closest('.ws-cell');
+  if(!cell) return;
+  if(cell.classList.contains('found')) return;
+  const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+
+  if(wsSelCells.length===0){
+    wsSelStart = {r,c};
+    wsSelCells = [{r,c}];
+    cell.classList.add('selecting');
+    return;
+  }
+  const last = wsSelCells[wsSelCells.length-1];
+  if(r===last.r && c===last.c){
+    wsClearSelection();
+    return;
+  }
+  if(wsSelCells.length===1){
+    const rowDiff = r - wsSelStart.r, colDiff = c - wsSelStart.c;
+    const straight = rowDiff===0 || colDiff===0 || Math.abs(rowDiff)===Math.abs(colDiff);
+    if(!straight){ wsFlashInvalid(cell); return; }
+    const dr = Math.sign(rowDiff), dc = Math.sign(colDiff);
+    wsSelDir = {dr,dc};
+    wsSelCells = [];
+    let cr = wsSelStart.r, cc = wsSelStart.c;
+    while(true){
+      wsSelCells.push({r:cr,c:cc});
+      wsCellEl(cr,cc).classList.add('selecting');
+      if(cr===r && cc===c) break;
+      cr += dr; cc += dc;
+    }
+  } else {
+    const expR = last.r + wsSelDir.dr, expC = last.c + wsSelDir.dc;
+    if(r===expR && c===expC){
+      wsSelCells.push({r,c});
+      cell.classList.add('selecting');
+    } else {
+      wsFlashInvalid(cell);
+    }
+  }
+});
+document.getElementById('wsClear').addEventListener('click', wsClearSelection);
+document.getElementById('wsCheck').addEventListener('click', ()=>{
+  const msg = document.getElementById('wsMsg');
+  if(wsSelCells.length < 2){
+    msg.textContent = 'Selecciona una palabra completa primero.';
+    return;
+  }
+  const letters = wsSelCells.map(cell => wsRows[cell.r][cell.c]).join('');
+  const lettersRev = letters.split('').reverse().join('');
+  const match = wsWords.find(w => !wsFound.has(w.word) && (w.word===letters || w.word===lettersRev));
+  if(match){
+    wsFound.add(match.word);
+    wsSelCells.forEach(cell=>{
+      const el = wsCellEl(cell.r,cell.c);
+      el.classList.remove('selecting');
+      el.classList.add('found');
+    });
+    const li = wsWordListEl.querySelector('li[data-word="'+match.word+'"]');
+    if(li) li.classList.add('found');
+    msg.textContent = '¡Encontraste ' + match.word + '! 🎉';
+    wsSelStart=null; wsSelDir=null; wsSelCells=[];
+    if(wsFound.size === wsWords.length){
+      msg.textContent = '¡INCREÍBLE! Encontraste las 8 palabras. Caso resuelto 🕵️✨';
+    }
+  } else {
+    msg.textContent = 'Esa no es una palabra WH. ¡Sigue buscando!';
+    wsClearSelection();
+  }
+});
+
+/* ============================================================
+   8. MEMORY GAME
+============================================================ */
+const memoryGrid = document.getElementById('memoryGrid');
+const memoryStatus = document.getElementById('memoryStatus');
+let memCards = [];
+WH.forEach((item,idx)=>{
+  memCards.push({pairId:idx, type:'word', display:item.w, speak:item.w});
+  memCards.push({pairId:idx, type:'meaning', display:item.short, speak:null});
+});
+memCards = shuffle(memCards);
+let memFlipped = [];
+let memMatchedCount = 0;
+let memLock = false;
+
+memCards.forEach((card, i)=>{
+  const el = document.createElement('div');
+  el.className = 'memory-card';
+  el.dataset.index = i;
+  el.innerHTML =
+    '<div class="memory-inner">'+
+      '<div class="memory-face memory-front">❓</div>'+
+      '<div class="memory-face memory-back">'+
+        (card.type==='word' ? '<span class="mb-word">'+card.display+'</span><span>🔊</span>' : '<span>'+card.display+'</span>')+
+      '</div>'+
+    '</div>';
+  memoryGrid.appendChild(el);
+});
+
+memoryGrid.addEventListener('click', e=>{
+  const cardEl = e.target.closest('.memory-card');
+  if(!cardEl || memLock) return;
+  const idx = Number(cardEl.dataset.index);
+  const card = memCards[idx];
+  if(cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')){
+    if(cardEl.classList.contains('flipped') && card.type==='word'){
+      speak(card.speak);
+    }
+    return;
+  }
+  if(memFlipped.length===2) return;
+  cardEl.classList.add('flipped');
+  memFlipped.push({idx, el:cardEl, card});
+
+  if(memFlipped.length===2){
+    memLock = true;
+    const [a,b] = memFlipped;
+    if(a.card.pairId === b.card.pairId && a.card.type !== b.card.type){
+      setTimeout(()=>{
+        a.el.classList.add('matched'); b.el.classList.add('matched');
+        a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
+        memMatchedCount++;
+        memoryStatus.textContent = 'Parejas encontradas: '+memMatchedCount+' / 8';
+        if(memMatchedCount===8){
+          memoryStatus.textContent = '¡Memoria de detective experto! 8 / 8 🧠🎉';
+        }
+        memFlipped = [];
+        memLock = false;
+      }, 500);
+    } else {
+      setTimeout(()=>{
+        a.el.classList.remove('flipped');
+        b.el.classList.remove('flipped');
+        memFlipped = [];
+        memLock = false;
+      }, 900);
+    }
+  }
+});
+
+/* ============================================================
+   9. PERSONAL QUESTIONS
+============================================================ */
+const personalData = [
+  'What is your favorite subject?',
+  'Where do you live?',
+  'When is your birthday?',
+  'Why do you like learning English?',
+  'How do you usually go to school?'
+];
+const personalList = document.getElementById('personalList');
+personalData.forEach((q,i)=>{
+  const div = document.createElement('div');
+  div.className = 'personal-item';
+  div.innerHTML =
+    '<label>'+(i+1)+'. '+q+'</label>'+
+    '<input type="text" class="personal-input" placeholder="Tu respuesta...">'+
+    '<span class="personal-ok">¡Guardado! ✏️</span>';
+  const input = div.querySelector('.personal-input');
+  const okMsg = div.querySelector('.personal-ok');
+  input.addEventListener('blur', ()=>{
+    if(input.value.trim()){
+      okMsg.classList.add('show');
+    } else {
+      okMsg.classList.remove('show');
+    }
+  });
+  personalList.appendChild(div);
+});
+</script>
+</body>
+</html>
